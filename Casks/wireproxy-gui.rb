@@ -1,9 +1,9 @@
 cask "wireproxy-gui" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.5.1"
-  sha256 arm:   "a05fa43c6db1645c27ffcd64b9d6532c19e70503efe896a09f426f2068976f15",
-         intel: "558bc8c0e2c82c62adc1c95c935a20e58e1bbfa349d31ca3901b821bd1d9a7aa"
+  version "0.5.2"
+  sha256 arm:   "e3c3ce57296d98cef282f9ad78b5f93f9e987a857ab03a86bb078ac23525c83b",
+         intel: "83b696d51d2c434b3371efc27146d52738184d2f0f2aed5029299845c8017e65"
 
   url "https://github.com/NRngnl/wireproxy-gui/releases/download/v#{version}/wireproxy-gui_#{version}_darwin_#{arch}.app.zip"
   name "Wireproxy GUI"
@@ -15,13 +15,13 @@ cask "wireproxy-gui" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Wireproxy GUI.app"
 
   # The app is ad-hoc signed, not notarized: clear the download quarantine so it opens.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Wireproxy GUI.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Wireproxy GUI.app"], must_succeed: false
   end
 
   zap trash: [

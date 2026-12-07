@@ -15,37 +15,11 @@ sha_for() {
 }
 arm=$(sha_for aarch64) && intel=$(sha_for x86_64) && [ -n "$arm" ] && [ -n "$intel" ] || {
   echo "$tag has no macOS checksums yet, nothing to bump"; exit 0; }
-cat > Casks/wireproxy-gui.rb <<RB
-cask "wireproxy-gui" do
-  arch arm: "aarch64", intel: "x86_64"
-
-  version "$version"
-  sha256 arm:   "$arm",
-         intel: "$intel"
-
-  url "https://github.com/$repo/releases/download/v#{version}/wireproxy-gui_#{version}_darwin_#{arch}.app.zip"
-  name "Wireproxy GUI"
-  desc "WireGuard- and Tailscale-backed SOCKS5 proxies from a tray app"
-  homepage "https://github.com/$repo"
-
-  livecheck do
-    url :url
-    strategy :github_latest
-  end
-
-  depends_on macos: ">= :monterey"
-
-  app "Wireproxy GUI.app"
-
-  # The app is ad-hoc signed, not notarized: clear the download quarantine so it opens.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Wireproxy GUI.app"]
-  end
-
-  zap trash: [
-    "~/Library/Preferences/fyne/com.github.nrngnl.wireproxy-gui",
-    "~/Library/Application Support/wireproxy-gui",
-  ]
-end
-RB
+# Edit only version and checksums so hand-made cask fixes survive the bump.
+sed -i.bak \
+  -e "s/^  version \".*\"/  version \"$version\"/" \
+  -e "s/^  sha256 arm: *\"[0-9a-f]*\",/  sha256 arm:   \"$arm\",/" \
+  -e "s/^         intel: \"[0-9a-f]*\"/         intel: \"$intel\"/" \
+  Casks/wireproxy-gui.rb
+rm -f Casks/wireproxy-gui.rb.bak
 echo "wireproxy-gui $tag arm=$arm intel=$intel"
