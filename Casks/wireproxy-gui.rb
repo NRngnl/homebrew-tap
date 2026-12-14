@@ -1,9 +1,9 @@
 cask "wireproxy-gui" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.5.4"
-  sha256 arm:   "66beeb802bd3f2aeb5d489cadce67a16baf7d3b5bbca1a1b2a46431502d2360b",
-         intel: "25f7f3d1101119a15a69add6f2334e409c4b6d74174163aa137b3f9c7f20ec9b"
+  version "0.5.5"
+  sha256 arm:   "f4379b24a87de658be11d6d626ed516bec3a67f484b796f7e4800b4937b7e60b",
+         intel: "730500be6ac043842afeb403992dbe49e2e304c7e6f68b7a1d0c44e16cf911e6"
 
   url "https://github.com/NRngnl/wireproxy-gui/releases/download/v#{version}/wireproxy-gui_#{version}_darwin_#{arch}.app.zip"
   name "Wireproxy GUI"
